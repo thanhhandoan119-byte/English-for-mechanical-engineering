@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MechEng Studio — 4 Kỹ Năng Cơ Khí (112 Ngày)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚙</div>
+        <div>
+          <div class="brand-title">MechEng Studio</div>
+          <div class="brand-sub">4 Kỹ Năng • Cơ Khí</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-ico">◈</span> Tổng quan & Target
+        </button>
+        <button class="nav-item" data-tab="roadmap">
+          <span class="nav-ico">▦</span> Lộ trình 112 ngày
+        </button>
+        <button class="nav-item" data-tab="listen-speak">
+          <span class="nav-ico">🎧</span> Nghe & Nói (Dictation + Shadow)
+        </button>
+        <button class="nav-item" data-tab="read-write">
+          <span class="nav-ico">✍</span> Đọc & Viết (Reading + Dịch)
+        </button>
+        <button class="nav-item" data-tab="vocab">
+          <span class="nav-ico">◧</span> Từ vựng (Flip + Gõ)
+        </button>
+        <button class="nav-item" data-tab="grammar">
+          <span class="nav-ico">▤</span> Ngữ pháp & Rà soát
+        </button>
+        <button class="nav-item" data-tab="quiz">
+          <span class="nav-ico">◉</span> Luyện nhanh (Quiz)
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Cấp bậc & Tiến độ</div>
+        <div class="rank-row">
+          <span class="rank-badge" id="sb-rank">Tân binh Cơ khí</span>
+          <span class="xp-text"><strong id="sb-xp">0</strong> XP</span>
+        </div>
+        <div class="sidebar-progress-num"><span id="sb-done">0</span>/112 ngày</div>
+        <div class="progress-bar"><div class="progress-fill" id="sb-bar"></div></div>
+        <div class="sidebar-card-meta">Chuỗi học: <strong id="sb-streak">0</strong> ngày 🔥</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a class="btn-ghost" href="anh-van-chuyen-nganh-co-khi.pdf" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;" title="Mở giáo trình PDF">📖 PDF</a>
+        <button class="btn-ghost" id="btn-theme" title="Chuyển sáng/tối">◐ Giao diện</button>
+        <button class="btn-ghost" id="btn-backup" title="Sao lưu tiến độ">⇵ Lưu</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">Tổng quan & Mục tiêu hôm nay</h1>
+            <p class="page-subtitle">Kết hợp Giáo trình Cơ khí + Dictation + Shadowing + Flashcard gõ từ + Nhắc học hằng ngày</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-outline" id="btn-reminder" title="Cài đặt nhắc học hằng ngày">⏰ Nhắc học (<span id="top-rem-time">20:00</span>)</button>
+          <button class="btn-primary" id="btn-continue">Tiếp tục học Ngày 1 →</button>
+        </div>
+      </header>
+
+      <!-- Daily Reminder Banner -->
+      <div class="reminder-banner" id="reminder-banner" style="display:none;">
+        <div>
+          <strong id="rem-banner-title">⏰ Hôm nay anh chưa hoàn thành mục tiêu học!</strong>
+          <span id="rem-banner-sub" class="muted">Chỉ cần xong 1 bài lộ trình hoặc 3 câu Nghe–Nói để giữ chuỗi ngày học.</span>
+        </div>
+        <div class="rem-banner-actions">
+          <button class="btn-primary" id="rem-go-btn">Học ngay</button>
+          <button class="btn-ghost" id="rem-dismiss-btn">Ẩn tạm</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Ngày hoàn thành</div>
+            <div class="kpi-value"><span id="kpi-days">0</span><span class="kpi-unit">/112</span></div>
+            <div class="kpi-sub" id="kpi-percent">0% lộ trình</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Mục tiêu hôm nay</div>
+            <div class="kpi-value"><span id="kpi-today-pct">0%</span></div>
+            <div class="kpi-sub" id="kpi-today-sub">0/3 nhiệm vụ ngày</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Nghe & Nói đã luyện</div>
+            <div class="kpi-value"><span id="kpi-ls">0</span><span class="kpi-unit" id="kpi-ls-total">/32</span></div>
+            <div class="kpi-sub">Dictation + Shadowing</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Từ vựng & Quiz</div>
+            <div class="kpi-value"><span id="kpi-vocab">0</span><span class="kpi-unit" id="kpi-vocab-total">/98</span></div>
+            <div class="kpi-sub" id="kpi-quiz-sub">Quiz cao nhất: —</div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel next-day-card" id="next-day-card"></div>
+
+          <!-- Daily 4-Skill Target Tracker -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2>🎯 Target hằng ngày (4 Kỹ năng)</h2>
+              <span class="badge badge-primary" id="today-date-badge">Hôm nay</span>
+            </div>
+            <div class="target-list" id="daily-target-list"></div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-outline" id="btn-open-rem-modal">⏰ Đặt lịch nhắc & Xuất Calendar (.ics)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>So sánh & Bù đắp điểm thiếu từ 3 nền tảng tham khảo</h2>
+            <span class="badge badge-ok">Đã tích hợp đủ 4 kỹ năng ✓</span>
+          </div>
+          <div class="benchmark-grid">
+            <div class="bench-card">
+              <strong>DailyDictation</strong>
+              <p class="muted">Mạnh về Nghe–Chép chính tả từng câu. <em>Thiếu:</em> không có từ vựng cơ khí, không có SRS hay ngữ pháp.</p>
+              <span class="tag">→ Đã tích hợp Dictation Cơ khí</span>
+            </div>
+            <div class="bench-card">
+              <strong>Shadowing Studio</strong>
+              <p class="muted">Mạnh về Nói nhại, tốc độ đọc, ghi âm, song ngữ. <em>Thiếu:</em> không có lộ trình mất gốc hay bài Viết.</p>
+              <span class="tag">→ Đã tích hợp Shadowing + Mic</span>
+            </div>
+            <div class="bench-card">
+              <strong>ForumFlash</strong>
+              <p class="muted">Mạnh về Flashcard gõ từ, XP, chuỗi học. <em>Thiếu:</em> không có đọc–dịch bản vẽ/tài liệu cơ khí.</p>
+              <span class="tag">→ Đã tích hợp Typing Mode + XP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Tiến độ 5 Giai đoạn</h2>
+            <span class="muted">Bấm vào một giai đoạn để lọc trong Lộ trình</span>
+          </div>
+          <div class="phases-grid" id="phases-overview"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Bản đồ 112 ngày học</h2>
+            <span class="muted">Ô xanh = đã hoàn thành • Ô viền đậm = ngày tiếp theo</span>
+          </div>
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROADMAP -->
+      <section class="tab-panel" id="tab-roadmap">
+        <div class="panel filter-bar">
+          <input type="search" id="roadmap-search" class="input" placeholder="Tìm ngày, Unit, chủ đề, từ vựng, số trang..." />
+          <select id="filter-phase" class="select">
+            <option value="all">Tất cả giai đoạn</option>
+          </select>
+          <select id="filter-status" class="select">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="pending">Chưa hoàn thành</option>
+            <option value="done">Đã hoàn thành</option>
+          </select>
+        </div>
+        <div id="roadmap-list" class="roadmap-list"></div>
+      </section>
+
+      <!-- TAB 3: LISTENING & SPEAKING (DailyDictation + ShadowingStudio) -->
+      <section class="tab-panel" id="tab-listen-speak">
+        <div class="panel filter-bar">
+          <select id="ls-unit-filter" class="select">
+            <option value="all">Tất cả Unit (32 câu)</option>
+          </select>
+          <div class="segmented" role="group" aria-label="Chế độ Nghe Nói">
+            <button class="seg-btn active" data-ls-mode="dictation">🎧 Nghe – Chép chính tả</button>
+            <button class="seg-btn" data-ls-mode="shadowing">🎙 Nói – Shadowing & Ghi âm</button>
+          </div>
+          <label class="speed-label">
+            Tốc độ:
+            <select id="ls-speed" class="select">
+              <option value="0.7">0.7x (Chậm)</option>
+              <option value="0.85" selected>0.85x (Vừa)</option>
+              <option value="1">1.0x (Chuẩn)</option>
+              <option value="1.15">1.15x (Nhanh)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="panel ls-studio">
+          <div class="ls-top">
+            <span id="ls-counter" class="muted">Câu 1 / 32</span>
+            <span id="ls-unit-tag" class="tag">GĐ 0</span>
+            <span id="ls-done-badge" class="badge">Chưa luyện</span>
+          </div>
+
+          <div class="ls-audio-bar">
+            <button class="btn-primary" id="ls-play">🔊 Nghe câu mẫu</button>
+            <button class="btn-outline" id="ls-play-slow">🐢 Nghe chậm (0.65x)</button>
+            <button class="btn-outline" id="ls-prev">← Câu trước</button>
+            <button class="btn-outline" id="ls-next">Câu tiếp →</button>
+          </div>
+
+          <!-- Dictation Mode -->
+          <div id="ls-dictation-box">
+            <p class="muted" style="margin:10px 0 8px;">Nghe câu tiếng Anh và gõ chính xác những gì anh nghe được (kiểu <strong>DailyDictation</strong>):</p>
+            <textarea id="dict-input" class="notes-area" style="min-height:80px;" placeholder="Gõ câu tiếng Anh anh nghe được tại đây..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="btn-primary" id="dict-check">Kiểm tra từng từ ✓</button>
+              <button class="btn-outline" id="dict-hint">💡 Gợi ý chữ đầu</button>
+              <button class="btn-outline" id="dict-reveal">👁 Hiện đáp án</button>
+            </div>
+            <div id="dict-result" class="dict-result"></div>
+          </div>
+
+          <!-- Shadowing Mode -->
+          <div id="ls-shadowing-box" style="display:none;">
+            <div class="shadow-script">
+              <div class="shadow-en" id="shad-en">—</div>
+              <div class="shadow-vi" id="shad-vi">—</div>
+              <div class="shadow-tip" id="shad-tip"></div>
+            </div>
+            <div class="shadow-controls">
+              <button class="btn-danger-soft" id="shad-rec">🎙 Ghi âm giọng mình</button>
+              <button class="btn-outline" id="shad-play-rec" disabled>▶ Nghe lại giọng mình</button>
+              <button class="btn-primary" id="shad-speech-check">🤖 Chấm phát âm (Speech AI)</button>
+              <button class="btn-success" id="shad-mark-done">Hoàn thành câu này (+15 XP) ✓</button>
+            </div>
+            <div id="shad-feedback" class="dict-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: READING & WRITING -->
+      <section class="tab-panel" id="tab-read-write">
+        <div class="panel filter-bar">
+          <select id="rw-select" class="select" style="flex:1;"></select>
+          <button class="btn-outline" id="rw-speak">🔊 Nghe đọc cả đoạn</button>
+          <button class="btn-outline" id="rw-toggle-vi">👁 Ẩn/Hiện bản dịch mẫu</button>
+        </div>
+
+        <div class="rw-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>📖 Luyện Đọc hiểu (Reading)</h2>
+              <span class="tag" id="rw-unit">Unit 1</span>
+            </div>
+            <p class="rw-en" id="rw-en"></p>
+            <div class="rw-vi-box" id="rw-vi-box">
+              <strong>Bản dịch tham khảo:</strong>
+              <p id="rw-vi" style="margin:6px 0 0;"></p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>✍ Luyện Viết & Dịch kỹ thuật (Writing)</h2>
+              <span class="badge" id="rw-status">Chưa hoàn thành</span>
+            </div>
+            <p style="font-weight:600;margin-top:0;" id="rw-prompt"></p>
+            <p class="muted" id="rw-hint"></p>
+            <textarea id="rw-input" class="notes-area" placeholder="Tự viết câu tiếng Anh của anh vào đây trước khi xem đáp án mẫu..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="btn-primary" id="rw-check">So sánh với đáp án mẫu</button>
+              <button class="btn-success" id="rw-done-btn">Đánh dấu đã luyện (+20 XP) ✓</button>
+            </div>
+            <div id="rw-model-box" class="dict-result" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: VOCAB & FLASHCARDS -->
+      <section class="tab-panel" id="tab-vocab">
+        <div class="panel filter-bar">
+          <select id="vocab-unit-filter" class="select">
+            <option value="all">Tất cả Unit</option>
+          </select>
+          <input type="search" id="vocab-search" class="input" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." />
+          <div class="segmented" role="group" aria-label="Chế độ xem từ vựng">
+            <button class="seg-btn active" data-vocab-mode="cards">Lật thẻ (Flip)</button>
+            <button class="seg-btn" data-vocab-mode="typing">Gõ từ (ForumFlash)</button>
+            <button class="seg-btn" data-vocab-mode="table">Danh sách</button>
+          </div>
+        </div>
+
+        <div id="vocab-cards-view">
+          <div class="flashcard-wrap">
+            <div class="flashcard-meta">
+              <span id="fc-counter">Thẻ 1 / 1</span>
+              <span id="fc-unit" class="tag">GĐ 0</span>
+              <span id="fc-status" class="badge">Chưa thuộc</span>
+            </div>
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Bấm để lật thẻ">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-word" id="fc-word">—</div>
+                  <div class="fc-ipa" id="fc-ipa">—</div>
+                  <button class="btn-speak" id="fc-speak" type="button">🔊 Nghe phát âm</button>
+                  <div class="fc-hint">Bấm vào thẻ (hoặc phím Space) để xem nghĩa</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-pos" id="fc-pos">—</div>
+                  <div class="fc-meaning" id="fc-meaning">—</div>
+                  <div class="fc-example" id="fc-example">—</div>
+                  <div class="fc-note" id="fc-note"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flashcard-actions">
+              <button class="btn-outline" id="fc-prev">← Trước</button>
+              <button class="btn-danger-soft" id="fc-learning">Chưa nhớ</button>
+              <button class="btn-success" id="fc-mastered">Đã thuộc (+10 XP) ✓</button>
+              <button class="btn-outline" id="fc-next">Tiếp →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Recall Mode (ForumFlash inspired) -->
+        <div id="vocab-typing-view" class="panel" style="display:none;max-width:620px;margin:0 auto;">
+          <div class="flashcard-meta">
+            <span id="vt-counter">Câu 1 / 1</span>
+            <span id="vt-unit" class="tag">GĐ 0</span>
+          </div>
+          <div style="text-align:center;padding:14px 0;">
+            <div class="muted">Nghĩa tiếng Việt:</div>
+            <div id="vt-meaning" style="font-size:24px;font-weight:800;margin:6px 0;">—</div>
+            <div id="vt-pos-ipa" class="muted"></div>
+            <button class="btn-speak" id="vt-speak" type="button">🔊 Nghe gợi ý phát âm</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <input type="text" id="vt-input" class="input" style="flex:1;" placeholder="Gõ chính xác từ tiếng Anh..." autocomplete="off" />
+            <button class="btn-primary" id="vt-check">Kiểm tra</button>
+          </div>
+          <div id="vt-result" class="dict-result"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;">
+            <button class="btn-outline" id="vt-hint">Gợi ý chữ đầu</button>
+            <button class="btn-outline" id="vt-next">Từ tiếp theo →</button>
+          </div>
+        </div>
+
+        <div id="vocab-table-view" class="panel" style="display:none;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Từ vựng</th>
+                  <th>Phiên âm</th>
+                  <th>Nghĩa tiếng Việt</th>
+                  <th>Ví dụ / Ghi chú</th>
+                  <th>Unit</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="vocab-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: GRAMMAR & AUDIT -->
+      <section class="tab-panel" id="tab-grammar">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>10 cấu trúc ngữ pháp cốt lõi trong giáo trình</h2>
+            <span class="muted">Dành cho người mất gốc — học chắc 10 mẫu này là đọc được ~80% sách</span>
+          </div>
+          <div class="grammar-grid" id="grammar-grid"></div>
+        </div>
+
+        <div class="panel" id="grammar-practice-panel">
+          <div class="panel-head">
+            <div>
+              <h2>✍ Bài tập thực hành Ngữ pháp (20 câu bám sát giáo trình)</h2>
+              <span class="muted">Làm đúng mỗi câu được <strong>+5 XP</strong> — tự động lưu tiến độ.</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge badge-ok" id="ge-progress-badge">0/20 đã đúng</span>
+              <select id="ge-topic-filter" class="select">
+                <option value="all">Tất cả 10 chủ đề</option>
+              </select>
+              <button class="btn-outline" id="ge-replay-all" style="padding:7px 12px;font-size:12.5px;" title="Làm lại các câu đang hiển thị">↺ Làm lại</button>
+            </div>
+          </div>
+          <div class="ge-list" id="grammar-exercises-list"></div>
+        </div>
+
+        <div class="panel" id="audit-section">
+          <div class="panel-head">
+            <h2>Báo cáo rà soát chéo lộ trình vs PDF gốc</h2>
+            <span class="badge badge-ok">Hoàn tất</span>
+          </div>
+          <div class="audit-fixes" id="audit-fixes"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Bảng lỗi in / lỗi dịch nhỏ trong giáo trình (tránh học nhầm)</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vị trí</th>
+                  <th>Sách in</th>
+                  <th>Cách hiểu đúng</th>
+                </tr>
+              </thead>
+              <tbody id="errata-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: QUIZ -->
+      <section class="tab-panel" id="tab-quiz">
+        <div class="panel quiz-shell">
+          <div class="quiz-header">
+            <div>
+              <h2>Luyện nhanh câu hỏi Review từ giáo trình</h2>
+              <p class="muted">Chọn Unit hoặc làm đề trộn ngẫu nhiên 10 câu (trích từ phần Review Unit 1–12).</p>
+            </div>
+            <div class="quiz-controls">
+              <select id="quiz-unit-select" class="select">
+                <option value="all">Trộn tất cả (10 câu)</option>
+              </select>
+              <button class="btn-primary" id="btn-start-quiz">Bắt đầu lại</button>
+            </div>
+          </div>
+          <div id="quiz-body"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Day Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="day-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-eyebrow" id="dr-eyebrow">Ngày 1 • Tuần 1</div>
+        <h2 class="drawer-title" id="dr-title">—</h2>
+      </div>
+      <button class="btn-icon" id="dr-close" aria-label="Đóng">✕</button>
+    </div>
+    <div class="drawer-body" id="dr-body"></div>
+    <div class="drawer-foot">
+      <button class="btn-outline" id="dr-prev">← Ngày trước</button>
+      <button class="btn-primary" id="dr-toggle-done">Đánh dấu hoàn thành</button>
+      <button class="btn-outline" id="dr-next">Ngày sau →</button>
+    </div>
+  </aside>
+
+  <!-- Reminder Modal -->
+  <div class="modal-backdrop" id="reminder-modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⏰ Cài đặt nhắc học hằng ngày</h2>
+        <button class="btn-icon" id="rem-modal-close">✕</button>
+      </div>
+      <p class="muted">Để không bị đứt chuỗi ngày học và đạt target 112 ngày, anh chọn khung giờ cố định mỗi ngày:</p>
+      <div class="rem-form">
+        <label class="rem-row">
+          <span>Giờ nhắc học mỗi ngày:</span>
+          <input type="time" id="rem-time-input" class="input" value="20:00" />
+        </label>
+        <label class="rem-row">
+          <span>Bật thông báo trình duyệt (khi đang mở tab):</span>
+          <input type="checkbox" id="rem-notif-toggle" />
+        </label>
+        <label class="rem-row">
+          <span>Target Nghe–Nói tối thiểu/ngày:</span>
+          <select id="rem-target-ls" class="select">
+            <option value="2">2 câu / ngày (Nhẹ)</option>
+            <option value="3" selected>3 câu / ngày (Chuẩn)</option>
+            <option value="5">5 câu / ngày (Tăng tốc)</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-save-rem">Lưu cài đặt nhắc học</button>
+        <button class="btn-outline" id="btn-export-ics">📅 Tải lịch nhắc lặp lại hằng ngày (.ics cho Google/Outlook Calendar)</button>
+      </div>
+      <div id="rem-msg" class="muted" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backup-modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Sao lưu & Khôi phục tiến độ</h2>
+        <button class="btn-icon" id="modal-close">✕</button>
+      </div>
+      <p class="muted">Tiến độ 112 ngày, Nghe–Nói, Đọc–Viết, Từ vựng & XP được tự động lưu trên trình duyệt.</p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-export">Tải xuống file sao lưu (.json)</button>
+        <label class="btn-outline file-label">
+          Nhập file sao lưu (.json)
+          <input type="file" id="input-import" accept=".json" hidden />
+        </label>
+        <button class="btn-danger-soft" id="btn-reset">Xóa toàn bộ tiến độ</button>
+      </div>
+      <div id="backup-msg" class="muted" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="vocab_extra.js"></script>
+  <script src="content_extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
